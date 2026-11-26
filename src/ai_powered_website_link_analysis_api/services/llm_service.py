@@ -103,4 +103,28 @@ async def analyze_website(website_data: dict) -> LLMAnalysis:
 
     result = json.loads(content)
 
+    # Normalize competitor strengths and weaknesses
+    competitors = result["competitor_analysis"]["competitors"]
+
+    for competitor in competitors:
+        for field in ("strengths", "weaknesses"):
+            value = competitor.get(field, [])
+            if isinstance(value, str):
+                competitor[field] = [value]
+
+    # Normalize customer profiles
+    profiles = result["target_audience"]["customer_profiles"]
+
+    result["target_audience"]["customer_profiles"] = [
+        (
+            f"{profile['role']}: "
+            + (
+                ", ".join(profile["needs"])
+                if isinstance(profile.get("needs"), list)
+                else profile.get("needs", "")
+            )
+        ) if isinstance(profile, dict) else profile
+        for profile in profiles
+    ]
+
     return LLMAnalysis.model_validate(result)
