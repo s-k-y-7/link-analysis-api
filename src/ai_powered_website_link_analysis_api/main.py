@@ -5,6 +5,7 @@ import httpx
 from .schemas import AnalysisRequest, AnalysisResponse
 from .services.website_extractor import extract_website
 from .services.llm_service import analyze_website
+import logging
 
 
 app = FastAPI(
@@ -43,7 +44,8 @@ async def link_analysis(request: AnalysisRequest):
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc))
     except Exception:
+        logging.exception("Analysis failed")
         raise HTTPException(
             status_code=502,
-            detail="Analysis failed. Check the configured LLM provider and try again.",
-        )
+            detail="Analysis failed. Check the configured LLM provider and try again."
+    )
