@@ -2,6 +2,24 @@
 
 A FastAPI service that reads a publicly accessible website and returns structured brand, competitor, search query, SEO, service, and audience analysis. The response is grounded in extracted page content; competitor suggestions are explicitly labeled when inferred.
 
+## Live Demo
+
+The API is deployed on Render.
+
+- **Base URL:** https://link-analysis-api-c5bz.onrender.com
+- **Swagger Documentation:** https://link-analysis-api-c5bz.onrender.com/docs
+- **Endpoint:** `POST /link-analysis`
+
+### Deployment Screenshots
+
+**API Documentation**
+
+![Swagger API Documentation](screenshots/swagger-docs.png)
+
+**Successful Website Analysis (HTTP 200)**
+
+![Successful API Response](screenshots/successful-analysis.png)
+
 ## Requirements
 
 - Python 3.12+
@@ -119,6 +137,7 @@ Example response shape (values shortened for readability):
 
 The API validates model output against Pydantic schemas. Invalid input URLs return `400`; fetch failures return `502`; the analysis service returns `503` when its key is missing.
 
+
 ## URL handling and limits
 
 Only HTTP and HTTPS pages with public DNS addresses are fetched. Credentials in URLs are rejected, redirects are checked individually, and redirect loops, non-HTML pages, and bodies larger than 2 MB are rejected. Fetches use a 15-second timeout. Website content is untrusted input: it is sent to the configured LLM provider, so do not use this service for pages containing information you should not share with that provider.
@@ -153,4 +172,4 @@ Cost controls: strip navigation and scripts before prompting, cap extracted text
 - Competitor identification is LLM analysis of the submitted page, not independently verified market research. Inferred competitors are marked `ai_inferred`.
 - Search query recommendations do not include search volumes or rank claims.
 - The extractor reads one HTML page only; it does not crawl a site's sitemap or linked pages.
-- This project has not been deployed. A public demo still requires a hosting account and provider credentials.
+- The API is deployed on Render. See the Live Demo section for the public URL and interactive documentation.
