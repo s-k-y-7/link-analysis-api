@@ -127,4 +127,9 @@ async def analyze_website(website_data: dict) -> LLMAnalysis:
         for profile in profiles
     ]
 
+    # Normalize geographical_focus
+    value = result["target_audience"].get("geographical_focus", [])
+    if isinstance(value, str):
+        result["target_audience"]["geographical_focus"] = [value]
+    
     return LLMAnalysis.model_validate(result)
